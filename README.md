@@ -1,7 +1,6 @@
 # Surface LTE Switch
 
 > **English** · [中文](README_zh.md)
-<!-- 上传到 GitHub 后，可把上面的 README_zh.md 换成完整 URL（例如 .../blob/main/README_zh.md）。 -->
 
 A self-contained Android app that brings the **Qualcomm Snapdragon X16 LTE modem** on a
 **Surface Go 2 (and related Surface devices)** to life on **Android-x86 / BlissOS**, where
