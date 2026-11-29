@@ -1,16 +1,32 @@
 # ---- build output ----
 /out/
+/dist/
 *.apk
 *.apks
 *.idsig
 *.unaligned.*
+*.dex
+*.class
 
 # ---- signing ----
+# Keep the signing key out of git, but keep a local copy: updates installed with
+# `pm install -r` must be signed with the same key or they fail with a signature
+# mismatch. build.bat generates a throwaway key when app.keystore is missing.
 *.keystore
 *.jks
 *.p12
 *.pk8
 *.pem
+
+# ---- Android / IDE ----
+local.properties
+*.iml
+.idea/
+.gradle/
+build/
+captures/
+.externalNativeBuild/
+.cxx/
 
 # ---- local / OS junk ----
 .DS_Store
@@ -18,6 +34,21 @@ Thumbs.db
 desktop.ini
 *.log
 tile.log
+lte-boot.log
+lte-sync.pid
+lte-ip.txt
+lte-net
+
+# ---- local working docs ----
+# handoff.md is a session-to-session working document, not part of the release.
+handoff.md
+
+# ---- editor / patch junk ----
+*.orig
+*.rej
+*.bak
+*.swp
+*~
 
 # ---- note ----
 # assets/ (including assets/qmi/ and assets/lte/ethcli.jar) is REQUIRED to build

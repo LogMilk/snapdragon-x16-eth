@@ -21,7 +21,8 @@ public class Extract {
         try { ver = c.getPackageManager().getPackageInfo(c.getPackageName(), 0).versionCode; } catch (Exception e) { }
         File mark = new File(d, ".ver");
 
-        boolean ok = new File(d, "lte-ctl.sh").exists() && new File(d, "qmicli").exists();
+        boolean ok = new File(d, "lte-ctl.sh").isFile() && new File(d, "qmicli").isFile()
+                && new File(d, "ld-linux-x86-64.so.2").isFile() && new File(d, "ethcli.jar").isFile();
         if (ok) {
             try {
                 BufferedReader r = new BufferedReader(new FileReader(mark));
@@ -35,6 +36,8 @@ public class Extract {
             if (fs != null) for (File f : fs) if (!"tile.log".equals(f.getName())) f.delete();
             try { copy(c, "qmi"); copy(c, "lte"); }
             catch (Exception e) { return false; }
+            if (!new File(d, "lte-ctl.sh").isFile() || !new File(d, "qmicli").isFile()
+                    || !new File(d, "ld-linux-x86-64.so.2").isFile() || !new File(d, "ethcli.jar").isFile()) return false;
             try {
                 Runtime.getRuntime().exec(new String[]{"/system/bin/su", "-c",
                         "chmod 755 " + d.getAbsolutePath() + "/*"}).waitFor();

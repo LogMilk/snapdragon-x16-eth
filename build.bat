@@ -93,12 +93,35 @@ echo == aapt2 compile ==
 echo == aapt2 link (with assets) ==
 "%BT%\aapt2.exe" link -o "%OUT%\app.unaligned.apk" -I "%AJ%" --manifest "%ROOT%\AndroidManifest.xml" "%OUT%\res.zip" --min-sdk-version %MIN_SDK% --target-sdk-version %TARGET_SDK% --java "%OUT%\gen" || goto :err
 
-echo == javac ==
+rem ---- libxposed API 102 (compileOnly; provided at runtime by LSPosed) ----
+set "APIJAR=%ROOT%\libs\api-102.0.0-classes.jar"
+if not exist "%APIJAR%" (
+  echo ERROR: "%APIJAR%" not found.
+  echo        Extract classes.jar from api-102.0.0.aar ^(io.github.libxposed:api:102.0.0^).
+  exit /b 1
+)
+
+echo == javac app ==
 javac --release 8 -Xlint:-options -encoding UTF-8 -cp "%AJ%" -d "%OUT%\classes" ^
   "%ROOT%\src\com\logmilk\lteswitch\Extract.java" ^
+  "%ROOT%\src\com\logmilk\lteswitch\LteReceiver.java" ^
   "%ROOT%\src\com\logmilk\lteswitch\LteTile.java" ^
   "%ROOT%\src\com\logmilk\lteswitch\MainActivity.java" ^
   "%OUT%\gen\com\logmilk\lteswitch\R.java" || goto :err
+
+rem The libxposed API jar is compiled for Java 17, so the hook classes need --release 17.
+echo == javac xposed (libxposed API 102) ==
+javac --release 17 -Xlint:-options -encoding UTF-8 -cp "%AJ%;%APIJAR%;%OUT%\classes" -d "%OUT%\classes" ^
+  "%ROOT%\src\com\logmilk\lteswitch\xposed\HookEntry.java" ^
+  "%ROOT%\src\com\logmilk\lteswitch\xposed\PhoneHook.java" ^
+  "%ROOT%\src\com\logmilk\lteswitch\xposed\SystemServerHook.java" ^
+  "%ROOT%\src\com\logmilk\lteswitch\xposed\SystemUiHook.java" ^
+  "%ROOT%\src\com\logmilk\lteswitch\xposed\TelephonyStateBuilder.java" ^
+  "%ROOT%\src\com\logmilk\lteswitch\xposed\bridge\HookParam.java" ^
+  "%ROOT%\src\com\logmilk\lteswitch\xposed\bridge\Hooks.java" ^
+  "%ROOT%\src\com\logmilk\lteswitch\xposed\bridge\MethodHook.java" ^
+  "%ROOT%\src\com\logmilk\lteswitch\xposed\bridge\Reflect.java" ^
+  "%ROOT%\src\com\logmilk\lteswitch\xposed\bridge\XLog.java" || goto :err
 
 echo == jar ==
 jar cf "%OUT%\classes.jar" -C "%OUT%\classes" . || goto :err
@@ -106,10 +129,11 @@ jar cf "%OUT%\classes.jar" -C "%OUT%\classes" . || goto :err
 echo == d8 ==
 call "%BT%\d8.bat" --lib "%AJ%" --min-api %MIN_SDK% --output "%OUT%" "%OUT%\classes.jar" || goto :err
 
-echo == add dex + assets ==
+echo == add dex + assets + xposed metadata ==
 cd /d "%OUT%"
 jar uf app.unaligned.apk classes.dex || goto :err
 jar uf app.unaligned.apk -C "%ROOT%" assets || goto :err
+jar uf app.unaligned.apk -C "%ROOT%\meta" META-INF || goto :err
 
 echo == key ==
 set "KS=%ROOT%\app.keystore"

@@ -15,6 +15,7 @@ import java.io.InputStreamReader;
 public class LteTile extends TileService {
     private final Handler h = new Handler(Looper.getMainLooper());
     private volatile String lastSub = "";
+    private volatile boolean working = false;
     private final Runnable poll = new Runnable() {
         public void run() { startQuery(); h.postDelayed(this, 20000); }
     };
@@ -28,9 +29,13 @@ public class LteTile extends TileService {
     }
     private String env() {
         SharedPreferences p = getSharedPreferences("lte", MODE_PRIVATE);
-        String apn = p.getString("apn", "ctlte");
+        // Empty = auto-detect inside lte-ctl.sh.
+        String apn = p.getString("apn", "");
+        if (apn == null) apn = "";
+        apn = apn.trim();
+        if (!apn.isEmpty() && !apn.matches("[A-Za-z0-9._-]{1,100}")) apn = "";
         String val = p.getBoolean("validate", false) ? "1" : "0";
-        return "APN=" + apn + " VALIDATE=" + val + " ";
+        return (apn.isEmpty() ? "" : "APN=" + apn + " ") + "VALIDATE=" + val + " ";
     }
     private String L() { return getString(R.string.tile_label); }
 
@@ -39,12 +44,14 @@ public class LteTile extends TileService {
     @Override public void onTileAdded()      { Extract.ensure(this); update(); }
 
     @Override public void onClick() {
+        if (working) return;
+        working = true;
         final boolean wasOn = lteOn();
         setTile(L(), getString(R.string.tile_wait), Tile.STATE_ACTIVE);
         new Thread(new Runnable() { public void run() {
-            if (!Extract.ensure(LteTile.this)) { h.post(new Runnable(){ public void run(){ setTile(L(), getString(R.string.tile_fail), Tile.STATE_INACTIVE); }}); return; }
+            if (!Extract.ensure(LteTile.this)) { h.post(new Runnable(){ public void run(){ working = false; setTile(L(), getString(R.string.tile_fail), Tile.STATE_INACTIVE); }}); return; }
             su(env() + "sh " + Extract.ctl(LteTile.this) + (wasOn ? " eth-off" : " eth-on"));
-            h.post(new Runnable() { public void run() { update(); } });
+            h.post(new Runnable() { public void run() { working = false; update(); } });
         }}).start();
     }
 

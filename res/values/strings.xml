@@ -1,18 +1,71 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">LTE Switch</string>
+    <string name="module_description">Expose the Snapdragon X16 LTE modem as native cellular data and signal</string>
     <string name="tile_label">LTE</string>
-    <string name="subtitle">Surface Snapdragon X16 · Android Ethernet mode</string>
+    <string name="subtitle">Snapdragon X16 · Native Cellular</string>
 
+    <string name="sec_hook">LSPosed Integration</string>
+    <string name="hook_active">Active (Native Cellular Mode)</string>
+    <string name="hook_active_desc">Wi-Fi &amp; LTE coexist seamlessly; native signal &amp; QS tiles active</string>
+    <string name="hook_inactive">Inactive (Fallback Ethernet Mode)</string>
+    <string name="hook_inactive_desc">Enable module in LSPosed Manager and reboot to unlock native cellular</string>
+
+    <string name="sec_sim">SIM &amp; Identity</string>
+    <string name="f_carrier">Carrier</string>
+    <string name="f_plmn">PLMN</string>
+    <string name="f_imei">IMEI</string>
+    <string name="f_iccid">ICCID</string>
+    <string name="f_imsi">IMSI</string>
+    <string name="f_modem_node">Modem / Node</string>
+
+    <string name="sec_signal">Cellular Signal</string>
+    <string name="signal_reading">Reading…</string>
+    <string name="signal_none">No signal info</string>
+    <string name="sig_level_4">4 bars (Excellent)</string>
+    <string name="sig_level_3">3 bars (Good)</string>
+    <string name="sig_level_2">2 bars (Moderate)</string>
+    <string name="sig_level_1">1 bar (Poor)</string>
+    <string name="sig_level_0">0 bars (No signal)</string>
+    <string name="f_rsrp">RSRP</string>
+    <string name="f_rsrq">RSRQ</string>
+    <string name="f_rssi">RSSI</string>
+    <string name="f_snr">SNR</string>
+    <string name="f_reg">Registration</string>
+    <string name="sig_reg">Registration: %1$s</string>
+
+    <string name="sec_control">Data Control</string>
+    <string name="lte_toggle">Enable Mobile Data</string>
+    <string name="lte_toggle_sub_hook">Coexists with Wi-Fi (Cellular Score 50)</string>
+    <string name="lte_toggle_sub_legacy">Fallback mode: Disables Wi-Fi when connected</string>
+    <string name="refresh">Refresh Status</string>
+    <string name="restart_sync">Restart Sync</string>
+    <string name="sync_restarted">Signal &amp; SIM sync service restarted</string>
+
+    <string name="sec_settings">Settings</string>
+    <string name="boot_start">Auto-enable mobile data on boot</string>
+    <string name="boot_start_desc">Automatically establishes cellular connection upon boot</string>
+    <string name="boot_saved_on">Auto-start on boot enabled</string>
+    <string name="boot_saved_off">Auto-start on boot disabled</string>
+    <string name="boot_save_failed">Failed to save setting — check root access</string>
+    <string name="apn_hint">APN</string>
+    <string name="apn_auto_hint">APN (leave empty to auto-detect)</string>
+    <string name="apn_auto_saved">APN: auto-detect</string>
+    <string name="reveal_hint">Tap to show</string>
+    <string name="save_apn">Save APN</string>
+    <string name="apn_saved">APN saved</string>
+    <string name="validate">Repoint system connectivity-check URLs (fixes false "no internet")</string>
+
+    <string name="sec_network">Network &amp; Interfaces</string>
     <string name="f_root">Root</string>
-    <string name="f_modem">Modem</string>
-    <string name="f_wdm">Control node</string>
-    <string name="f_net">Data netdev</string>
-    <string name="f_eth">Ethernet iface</string>
+    <string name="f_modem">Modem Device</string>
+    <string name="f_wdm">Control Node</string>
+    <string name="f_net">Netdev</string>
+    <string name="f_eth">Cellular Interface</string>
     <string name="f_wifi">Wi-Fi</string>
-    <string name="f_default">Default iface</string>
-    <string name="f_wlan_ip">WLAN address</string>
-    <string name="f_wwan_ip">WWAN address</string>
+    <string name="f_default">Default Route</string>
+    <string name="f_wlan_ip">WLAN IP</string>
+    <string name="f_wwan_ip">WWAN IP</string>
     <string name="f_apn">APN</string>
 
     <string name="root_granted">Granted (uid=0)</string>
@@ -20,22 +73,8 @@
     <string name="st_connected">connected</string>
     <string name="st_disconnected">disconnected</string>
 
-    <string name="sec_signal">Signal</string>
-    <string name="signal_reading">Reading…</string>
-    <string name="signal_none">No signal info</string>
-    <string name="sig_op">Operator: %1$s</string>
-    <string name="sig_reg">Registration: %1$s</string>
-
-    <string name="sec_settings">Settings</string>
-    <string name="apn_hint">APN</string>
-    <string name="save_apn">Save APN</string>
-    <string name="apn_saved">APN saved</string>
-    <string name="validate">Repoint system connectivity-check URLs (fixes false "no internet")</string>
-    <string name="lte_toggle">Enable LTE (turns off Wi-Fi, uses cellular Ethernet)</string>
-    <string name="refresh">Refresh info</string>
-
-    <string name="busy_on">Enabling LTE…</string>
-    <string name="busy_off">Switching to Wi-Fi…</string>
+    <string name="busy_on">Enabling mobile data…</string>
+    <string name="busy_off">Disabling mobile data…</string>
     <string name="title_idle">LTE Switch</string>
 
     <string name="tile_off">Off</string>
